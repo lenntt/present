@@ -177,8 +177,6 @@ Starting is better than not starting at all.
 Or the desktop app (warning: I can't support you).
 :::
 
-<!-- fx: highlight '/grill-me', explain what it does and that '/' is for calling skills and built-in commands -->
-
 <!-- fx: animation could be something funny recursive, inception like -->
 
 
