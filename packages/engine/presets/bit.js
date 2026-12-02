@@ -39,7 +39,8 @@ export default function bit(el, params, { t, slide, reduced }) {
   const tl = gsap.timeline()
   const at = t(params.at, t('1b'))
   const enter = params.enter ?? 'fade'
-  tl.set(bot.el, { autoAlpha: enter === 'none' ? 1 : 0 }, 0)
+  // immediateRender: hidden before its entrance too, e.g. when the target sits in a later `. . .` fragment
+  tl.set(bot.el, { autoAlpha: enter === 'none' ? 1 : 0, immediateRender: true }, 0)
   if (enter === 'bottled') tl.add(bot.retreat().duration(0.01), 0).set(bot.el, { autoAlpha: 1 }, 0.01)
   else if (enter === 'emerge') tl.set(bot.el, { autoAlpha: 1 }, at).add(bot.emerge(), at)
   else if (enter === 'fade') tl.fromTo(bot.el, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: t('1b'), ease: 'back.out(2)' }, at)
