@@ -38,6 +38,7 @@ decks/<name>/
   fx.yaml         how it moves — optional
   fx/custom/*.js  deck-specific effects — optional
   img/            media
+  public/         shipped as-is, e.g. public/demo/ → <deck>/demo/ (link it: [demo](demo/index.html))
 ```
 
 ### content.md cheat sheet

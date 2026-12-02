@@ -27,7 +27,7 @@ const configFor = (deckDir) => ({
   configFile: false,
   root: ENGINE_DIR,
   base: './',
-  publicDir: false,
+  publicDir: path.join(deckDir, 'public'), // decks/<name>/public/ ships verbatim (a demo app, a download)
   plugins: [deckPlugin(deckDir, { includePrivate })],
   server: { fs: { allow: [REPO_DIR] }, open: true },
   build: { outDir: path.join(REPO_DIR, 'dist', path.basename(deckDir)), emptyOutDir: true, assetsInlineLimit: 0 },
