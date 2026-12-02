@@ -1,0 +1,245 @@
+.agent-stack {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+.agent-stack .as-svg { position: absolute; inset: 0; overflow: visible; }
+
+.agent-stack .as-iface {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.agent-stack .as-wire { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 8 8; opacity: 0; }
+.agent-stack .as-loop { stroke: var(--accent); stroke-width: 4; stroke-dasharray: none; }
+.agent-stack .as-head { fill: var(--muted); }
+
+/* accent ring on the layer that's being explained */
+.agent-stack .as-lit {
+  --as-lit: 0;
+  outline: calc(var(--as-lit) * 4px) solid color-mix(in srgb, var(--accent) calc(var(--as-lit) * 100%), transparent);
+  outline-offset: 5px;
+}
+
+.agent-stack .as-label {
+  position: absolute;
+  font: 20px/1 var(--font-body);
+  color: var(--muted);
+  opacity: 0;
+}
+.agent-stack .as-label b { font: 700 26px/1 var(--font-mono); color: var(--accent); margin-right: 8px; }
+
+.agent-stack .as-tag {
+  position: absolute;
+  box-sizing: border-box;
+  width: 150px;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font: 18px/1.2 var(--font-mono);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.agent-stack .as-you,
+.agent-stack .as-sub {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 18px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  opacity: 0;
+}
+.agent-stack .as-you { align-items: center; }
+.agent-stack .as-you b,
+.agent-stack .as-sub b { font: 700 24px/1.1 var(--font-mono); color: var(--accent); }
+.agent-stack .as-you span,
+.agent-stack .as-sub span { font-size: 19px; color: var(--muted); white-space: nowrap; }
+
+/* a subagent: a small agent of its own — harness border, LLM block on the left */
+.agent-stack .as-sub {
+  padding-left: 110px;
+  border: 3px solid var(--accent);
+  border-radius: 14px;
+}
+.agent-stack .as-sub i {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  bottom: 10px;
+  width: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: 700 22px/1 var(--font-head);
+  font-style: normal;
+}
+
+/* the agent from the last slide, zoomed out: harness border, six jobs, LLM in the middle */
+.agent-stack .as-agent {
+  position: absolute;
+  box-sizing: border-box;
+  border: 4px solid var(--accent);
+  border-radius: 24px;
+  background: var(--bg);
+  opacity: 0;
+}
+.agent-stack .as-agent-label {
+  position: absolute;
+  left: 20px;
+  top: 8px;
+  font: 700 22px/1 var(--font-mono);
+  color: var(--accent);
+}
+.agent-stack .as-mini {
+  --as-mini: 0;
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid color-mix(in srgb, var(--accent) calc(var(--as-mini) * 100%), var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-soft) calc(var(--as-mini) * 100%), var(--surface));
+  font: 700 19px/1 var(--font-mono);
+  color: var(--accent);
+}
+.agent-stack .as-llm {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 16px;
+  background: var(--brand);
+  color: var(--on-brand);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.agent-stack .as-llm b { font: 700 48px/1 var(--font-head); }
+.agent-stack .as-llm span { font-size: 20px; }
+.agent-stack .as-llm small { font: 17px/1.2 var(--font-mono); opacity: 0.85; }
+.agent-stack .as-llm .as-think {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  font-style: italic;
+  opacity: 0;
+}
+.agent-stack .as-llm .as-io { margin-top: 2px; }
+
+.agent-stack .as-fan-label {
+  position: absolute;
+  transform: translateX(-50%);
+  font: 700 20px/1 var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* your machine: the ground everything stands on */
+.agent-stack .as-env {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  opacity: 0;
+}
+.agent-stack .as-env b { font: 700 26px/1 var(--font-mono); color: var(--accent); }
+.agent-stack .as-env span { font-size: 22px; margin-right: 18px; }
+.agent-stack .as-env code {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  font: 20px/1 var(--font-mono);
+  opacity: 0;
+}
+
+.agent-stack .as-loop-label {
+  position: absolute;
+  font: 700 20px/1 var(--font-mono);
+  color: var(--accent);
+  opacity: 0;
+}
+.agent-stack .as-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  opacity: 0;
+}
+
+/* temporary flyout on the right: what the layer is + a small example */
+.agent-stack .as-fly {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border-left: 5px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow), 0 10px 28px rgb(0 0 0 / 0.14);
+  opacity: 0;
+}
+.agent-stack .as-fly.as-down { transform-origin: 0 0; }
+.agent-stack .as-fly.as-up { transform-origin: 0 100%; }
+.agent-stack .as-fly h4 { margin: 0 0 6px; font: 21px/1.3 var(--font-body); color: var(--muted); }
+.agent-stack .as-fly h4 b { font: 700 23px/1.3 var(--font-mono); color: var(--accent); margin-right: 6px; }
+.agent-stack .as-fly p { margin: 0; font-size: 21px; line-height: 1.3; }
+.agent-stack .as-fly p + p { margin-top: 4px; }
+.agent-stack .as-fly .as-eg { font-size: 19px; color: var(--muted); }
+.agent-stack .as-fly .as-eg i { font-style: normal; font-weight: 700; color: var(--accent); }
+.agent-stack .as-fly code { font-size: 0.95em; white-space: nowrap; }
+
+.agent-stack .as-stamp {
+  position: absolute;
+  padding: 8px 24px;
+  border: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--accent);
+  font: 700 36px/1 var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* the list in content.md feeds the diagram; hidden visually, kept for screen readers */
+.as-source,
+.as-source ul,
+.as-source li { height: 0; margin: 0; padding: 0; overflow: hidden; }
+.as-source {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -103,6 +103,13 @@ slides:
         custom: harness-diagram
         params: { at: 1b, left: 120px, top: 330px, count: 6 }
 
+  agent-stack:
+    intent: 'Zoom out from the harness diagram: the agent from the last slide starts big and shrinks into the middle, then the CLI tool is built around it, one layer per click with a flyout on the right — you on top, the terminal UI drawn around it, the agent''s six jobs flickering, the model "thinking…" (author hint: reasoning is thinking tokens, not a layer), subagents cloned off to the side (task → / ← summary), and your machine underneath, where the act/observe loop finally becomes visible as a dot running round. Last click: "= Claude Code · Vibe" stamps on.'
+    effects:
+      - target: .slide-body > ul      # fed by the list in content.md: you, interface, agent, model, subagents, environment
+        custom: agent-stack
+        params: { at: 1b, left: 120px, top: 330px }
+
   skills-explained:
     intent: 'A skill is just a file of instructions: the grill-me text appears as SKILL.md, line by line, while Bit folds its arms — your wish is my command. Click: "/grill-me" in the usage line lights up and the file glows, because calling the command loads exactly this file.'
     effects:
