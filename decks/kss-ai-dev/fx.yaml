@@ -28,18 +28,14 @@ slides:
     transition: slide
 
   history:
-    intent: The line runs from Copilot into the unknown (2027+); once it reaches the arrow, Bit pops up above it and ponders what's next.
+    intent: 'The line runs from Copilot into the unknown (2027+); once it reaches the arrow, Kent Beck''s tweet rises in beside it as the answer to "???": 90% of my skills just dropped to $0.'
     components:
       timeline:
         duration: 7b
     effects:
-      - preset: bit
-        params:
-          place: { right: 150px, top: 150px }
-          size: 220
-          enter: emerge
-          at: 7.5b
-          play: [think]
+      - target: figure.media                        # the tweet waits for the timeline, then lands next to the ???
+        custom: rise-in
+        params: { at: 7.5b }
 
   ai-use:
     intent: Two charts, one at a time, so the room reads the first before the second lands.
@@ -73,9 +69,9 @@ slides:
           at: 1b
           play: [grantWish, celebrate]
 
-  # ── Agentic engineering ──────────────────────────────────────────
+  # ── Anatomy of agents ────────────────────────────────────────────
 
-  agentic-engineering:
+  anatomy-of-agents:
     intent: Chapter card — slide over into how agents actually work.
     transition: slide
 
@@ -127,6 +123,12 @@ slides:
   claude-vs-mistral:
     intent: An argument to talk through, not to watch — calm on purpose.
 
+  # ── Lets burn some tokens! ───────────────────────────────────────
+
+  lets-burn-some-tokens:
+    intent: Chapter card — slide over from listening to doing.
+    transition: slide
+
   workshop:
     intent: 'Hands on, and the slide is full — so the session clock tucks into the top-right corner. Click: "/plan" and "/grill-me" light up and a strip under the list explains the skill — it interviews you before building, and "/" calls both built-in commands and skills (author hint). Next click: inception — the slide pops up inside itself, zooms out through itself and back (author hint: something funny, recursive).'
     effects:
@@ -139,10 +141,9 @@ slides:
           command: [/grill-me, /plan]
           all: true
           title: /grill-me
-          row: true                                  # one strip in the free space under the list
-          left: 120px
-          top: 770px
-          width: 1680px
+          left: 1400px                               # a card in the free space right of the links (the list fills the height)
+          top: 230px
+          width: 400
           lines:
             - 'a skill: it interviews you first'
             - question by question, until you agree
@@ -150,13 +151,18 @@ slides:
       - custom: droste                               # author hint: something funny, recursive, inception-like
         params: { full: true, left: 1000, top: 500, width: 760, cycles: 2, title: 'vibe — ~/game' }
 
-  tips:
-    intent: 'Automate your workflow with a skill: while the clock runs, Bit pops out in the empty half and splits into working copies — one wish, written down once, reused everywhere.'
+  example:
+    intent: 'Author hint: two columns build up one after the other. The human column stamps down in four short decisions; a breath later the agent column types itself in, on and on; then the human column lights up — the agent did the typing, you did the deciding. The click brings "Do you care?".'
     effects:
-      - preset: bit
-        params:
-          place: { right: 260px, top: 300px }
-          size: 320
-          enter: emerge
-          at: 1.5b
-          play: [multiply]
+      - target: .component.columns                   # author hint: columns build up one by one, decisions vs typing
+        custom: decide-vs-type
+
+  finally:
+    intent: The closing message, calm on purpose — said, not shown.
+
+  tips:
+    intent: 'The take-aways, calm on purpose: text to read and talk through while the session clock keeps running in the corner.'
+    effects:
+      - target: .component.countdown                 # the slide is full: the clock moves next to the heading
+        custom: countdown-corner
+        params: { at: 1b, size: 96 }

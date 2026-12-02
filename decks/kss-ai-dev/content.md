@@ -86,7 +86,7 @@ Agent = Model (LLM) + Harness
   - e.g. AGENTS.md: "use pnpm, not npm"
 - **tools**: read, edit, run, + MCP
   - the model asks, the harness executes
-  - plug in more via MCP: GitHub, a browser
+  - more via MCP: GitHub, a browser
   - e.g. `npm test` → output goes back in
 - **loop**: act → observe → repeat
   - keeps going until the task is done
@@ -164,7 +164,6 @@ Starting is better than not starting at all.
 ## Lets burn some tokens! {#workshop}
 
 - Download Vibe CLI https://docs.mistral.ai/vibe/code/cli
-  - or the desktop app (warning: I can't support you)
 - Sign in with a free Mistral account
   - or student subscription https://admin.mistral.ai/subscription/upgrade/student
 - In a new directory (= your project): start `vibe`
@@ -173,6 +172,10 @@ Starting is better than not starting at all.
   - or `/grill-me` (Matt Pocock's skill, needs npm: https://www.skills.sh/mattpocock/skills/grill-me)
   - tip: once coding - auto-approve mode with shift+tab
   - tip: something you don't like? ask vibe to fix it
+
+::: notes
+Or the desktop app (warning: I can't support you).
+:::
 
 <!-- fx: highlight '/grill-me', explain what it does and that '/' is for calling skills and built-in commands -->
 
@@ -204,10 +207,10 @@ Can't run it yourself? Try mine: [agentic-101](vibequiz/index.html)
 - **tests**: plays path to the end
 :::
 
-Do you ==care==? In this 'vibe-coding' session:
-- I could have ==taken more control== of:
-  - the content - maybe I should have?
-  - the technical design and code - considering the requirements, I decided I didn't need to.
+. . .
+
+Do you ==care==? In this vibe-coding session I could have ==taken more control== of the content
+(maybe I should have?) and of the design and code (for these requirements, I didn't need to).
 
 
 ::: notes
@@ -232,23 +235,24 @@ shortcuts, and a smoke test that plays both tracks to the end.
 
 <!-- fx: two columns build up one by one; the human column is short and decisive, the agent column is long: the agent did the typing, you did the deciding -->
 
-## Finally {#tips}
+## Finally {#finally}
 
 Creating software is easy now!
 
 So keep doing so, the field is evolving at lightning speed.
 
-Different types of work, requires different levels of control (quality)
+Different types of work require different levels of control (quality)
   - Sometimes auto-approving makes sense, sometimes you review every command and every line of code
 (for students: ALEs!)
 
-Tips:
+## Tips {#tips}
+
   - alignment: make issues smaller and give specific examples
   - experiment: make it easy to undo (use git)
   - use skills
     - `/grill-me` to specify, challenge broad ideas, `/research` etc.
     - make your own!
-  - add intentions and constraints to the context, for pojects with a longer lifecycle:
+  - add intentions and constraints to the context, for projects with a longer lifecycle:
     - issues, decision records (ADRs) and agent instructions (AGENTS.md).
   - close sessions to avoid working with full context windows (> more €€, less precise).
 

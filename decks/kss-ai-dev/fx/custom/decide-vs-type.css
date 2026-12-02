@@ -1,0 +1,11 @@
+.dvt > .col:first-child {
+  --dvt-lit: 0;
+  transform-origin: 0 0;
+  border-top-color: color-mix(in srgb, var(--accent) calc(var(--dvt-lit) * 100%), var(--brand));
+  background: color-mix(in srgb, var(--accent-soft) calc(var(--dvt-lit) * 60%), transparent);
+  border-radius: 0 0 12px 12px;
+}
+.dvt > .col:first-child > p:first-child strong {
+  color: color-mix(in srgb, var(--accent) calc(var(--dvt-lit) * 100%), var(--brand));
+}
+.dvt > .col > ul > li { transform-origin: 0 50%; }
