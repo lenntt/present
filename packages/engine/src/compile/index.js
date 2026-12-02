@@ -81,6 +81,11 @@ export async function compileDeck(deckDir, { includePrivate = true } = {}) {
   const media = new Set()
   for (const section of sections) {
     visit(section, 'element', (el) => {
+      // Links open in a new tab: following one must not end the presentation.
+      if (el.tagName === 'a' && el.properties.href && !el.properties.target) {
+        el.properties.target = '_blank'
+        el.properties.rel = 'noopener'
+      }
       const src = (el.tagName === 'img' || el.tagName === 'video') && el.properties.src
       if (!src || /^(https?:|data:)/.test(src)) return
       if (fs.existsSync(path.join(deckDir, src))) media.add(path.normalize(src))
