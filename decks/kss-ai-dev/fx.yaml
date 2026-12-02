@@ -130,24 +130,11 @@ slides:
     transition: slide
 
   workshop:
-    intent: 'Hands on, and the slide is full — so the session clock tucks into the top-right corner. Click: "/plan" and "/grill-me" light up and a strip under the list explains the skill — it interviews you before building, and "/" calls both built-in commands and skills (author hint). Next click: inception — the slide pops up inside itself, zooms out through itself and back (author hint: something funny, recursive).'
+    intent: 'Hands on, and the slide is full — so the session clock tucks into the top-right corner and the instructions stay calm to read. Click: inception — the slide pops up inside itself, zooms out through itself and back (author hint: something funny, recursive), because we''re about to build with an agent the very thing this talk is about.'
     effects:
       - target: .component.countdown                 # the slide is full: the clock moves next to the heading
         custom: countdown-corner
         params: { at: 1b, size: 96 }
-      - target: .slide-body                          # author hint: highlight /grill-me, explain it, / calls skills and built-ins
-        custom: command-callout
-        params:
-          command: [/grill-me, /plan]
-          all: true
-          title: /grill-me
-          left: 1400px                               # a card in the free space right of the links (the list fills the height)
-          top: 230px
-          width: 400
-          lines:
-            - 'a skill: it interviews you first'
-            - question by question, until you agree
-            - '<code>/</code> calls skills <em>and</em> built-ins like <code>/plan</code>'
       - custom: droste                               # author hint: something funny, recursive, inception-like
         params: { full: true, left: 1000, top: 500, width: 760, cycles: 2, title: 'vibe — ~/game' }
 
