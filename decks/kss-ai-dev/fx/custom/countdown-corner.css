@@ -1,0 +1,9 @@
+.countdown.component.cd-corner {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  gap: 2px;
+  align-items: flex-end;
+}
+.countdown.cd-corner .cd-time { font-size: var(--cdc-size, 96px); }
+.countdown.cd-corner .cd-label p { font-size: 22px; }

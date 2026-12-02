@@ -1,0 +1,155 @@
+# How the deck moves. Content lives in content.md; this file only adds motion.
+# Times are in beats (b) at `tempo`; ms/s also work.
+tempo: 120
+
+defaults:
+  transition: fade
+  emphasis: neon-glow
+  heading: scramble-heading
+
+slides:
+  cover:
+    intent: The talk boots up like a terminal session — kicker types, title decodes, speaker details settle in.
+    effects:
+      - target: .cover-kicker
+        custom: type-in
+      - target: .cover-meta p
+        custom: rise-in
+        params: { at: 3b, stagger: 0.5b, y: 24 }
+
+  slide-1:
+    intent: Hard cut into the music video — no transition between "us" and "it".
+    transition: none
+
+  # ── Where are we at? ─────────────────────────────────────────────
+
+  where-are-we-at:
+    intent: Chapter card — slide over to the state of the field.
+    transition: slide
+
+  history:
+    intent: The line runs from Copilot into the unknown (2027+); once it reaches the arrow, Bit pops up above it and ponders what's next.
+    components:
+      timeline:
+        duration: 7b
+    effects:
+      - preset: bit
+        params:
+          place: { right: 150px, top: 150px }
+          size: 220
+          enter: emerge
+          at: 7.5b
+          play: [think]
+
+  ai-use:
+    intent: Two charts, one at a time, so the room reads the first before the second lands.
+    effects:
+      - target: figure.media
+        custom: rise-in
+        params: { stagger: 2b }
+
+  ai-impact:
+    intent: 'The title asks the question and the chart answers it on its own — no overlays on the picture (author hint); it rises in after the question has landed, and the speaker points.'
+    effects:
+      - target: figure.media                        # author hint: no overlays on this picture
+        custom: rise-in
+        params: { at: 1b }
+
+  where-am-i-at:
+    intent: 'Proof from my own desk, shown big: the greenhouse twin rises in (two hours with AI); on the click a nine-year-old''s game drops onto it like a photo on a pile and Bit pops out of the flask to grant the wish — if Ezra can, so can you.'
+    effects:
+      - target: .col-media > figure:first-child     # bigger than the media column allows (direction: images a bit bigger)
+        custom: photo-stack
+        params: { enter: rise, at: 1b, left: 930, top: 200, width: 840, rotate: 1.5 }
+      - target: .col-media > figure.fragment        # on the "Ezra" click the game drops onto the greenhouse, photo-pile style
+        custom: photo-stack
+        params: { left: 760, top: 515, width: 660, rotate: -3 }
+      - target: .col-main > ul.fragment             # Bit enters with the fragment, in the free space under the text
+        preset: bit
+        params:
+          place: { left: 420px, bottom: 120px }
+          size: 260
+          enter: emerge
+          at: 1b
+          play: [grantWish, celebrate]
+
+  # ── Agentic engineering ──────────────────────────────────────────
+
+  agentic-engineering:
+    intent: Chapter card — slide over into how agents actually work.
+    transition: slide
+
+  setting-of-this-session:
+    intent: 'The promise first: FAAFO stamps down as one row of keycaps and Bit pops out to happily code away — then, calmly, why we''re here today.'
+    effects:
+      - target: .slide-body > p:first-of-type      # the book reference shrinks so "The good FAAFO" reads as the title
+        custom: source-muted
+      - target: .slide-body > ul:first-of-type      # F·A·A·F·O in one row, so the slide fits
+        custom: acronym-row
+      - target: .slide-body > ul:first-of-type strong
+        preset: keycap-stamp
+      - preset: bit
+        params:
+          place: { right: 160px, top: 230px }
+          size: 260
+          enter: emerge
+          at: 6.5b
+          play: [writeCode]
+
+  agents-explained:
+    intent: 'Author hint: the harness''s jobs, and that the LLM is stateless. The bare model sits alone; the harness draws itself around it, then each job pops out of the model on its own click, a compact block with a temporary flyout that explains it with a small example; the flyout folds away as the next one comes, and "= Agent" stamps onto the harness at the end.'
+    effects:
+      - target: .slide-body > ul      # author hint: responsibilities of the harness, the LLM is stateless — fed by the list in content.md
+        custom: harness-diagram
+        params: { at: 1b, left: 120px, top: 330px, count: 6 }
+
+  skills-explained:
+    intent: 'A skill is just a file of instructions: the grill-me text appears as SKILL.md, line by line, while Bit folds its arms — your wish is my command. Click: "/grill-me" in the usage line lights up and the file glows, because calling the command loads exactly this file.'
+    effects:
+      - target: .slide-body > pre
+        custom: skill-file
+        params: { title: 'grill-me/SKILL.md', command: /grill-me }
+      - preset: bit
+        params:
+          place: { right: 110px, top: 400px }
+          size: 260
+          enter: emerge
+          at: 3.5b
+          play: [fold]
+
+  claude-vs-mistral:
+    intent: An argument to talk through, not to watch — calm on purpose.
+
+  workshop:
+    intent: 'Hands on, and the slide is full — so the session clock tucks into the top-right corner. Click: "/plan" and "/grill-me" light up and a strip under the list explains the skill — it interviews you before building, and "/" calls both built-in commands and skills (author hint). Next click: inception — the slide pops up inside itself, zooms out through itself and back (author hint: something funny, recursive).'
+    effects:
+      - target: .component.countdown                 # the slide is full: the clock moves next to the heading
+        custom: countdown-corner
+        params: { at: 1b, size: 96 }
+      - target: .slide-body                          # author hint: highlight /grill-me, explain it, / calls skills and built-ins
+        custom: command-callout
+        params:
+          command: [/grill-me, /plan]
+          all: true
+          title: /grill-me
+          row: true                                  # one strip in the free space under the list
+          left: 120px
+          top: 770px
+          width: 1680px
+          lines:
+            - 'a skill: it interviews you first'
+            - question by question, until you agree
+            - '<code>/</code> calls skills <em>and</em> built-ins like <code>/plan</code>'
+      - custom: droste                               # author hint: something funny, recursive, inception-like
+        params: { full: true, left: 1000, top: 500, width: 760, cycles: 2, title: 'vibe — ~/game' }
+
+  tips:
+    intent: 'Automate your workflow with a skill: while the clock runs, Bit pops out in the empty half and splits into working copies — one wish, written down once, reused everywhere.'
+    effects:
+      - preset: bit
+        params:
+          place: { right: 260px, top: 300px }
+          size: 320
+          enter: emerge
+          at: 1.5b
+          play: [multiply]

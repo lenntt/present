@@ -1,0 +1,46 @@
+.dr-win {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.droste { opacity: 0; }
+
+.dr-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
+  font: 18px/1 var(--font-mono);
+  color: var(--muted);
+}
+.dr-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.dr-bar i:first-child { background: var(--danger); }
+.dr-bar i:nth-child(3) { background: var(--accent); }
+.dr-bar span { margin-left: 8px; white-space: nowrap; }
+
+.dr-view { position: relative; overflow: hidden; }
+.dr-fit, .dr-zoom, .dr-level { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.dr-zoom { will-change: transform; }
+.dr-level { background: var(--bg); overflow: hidden; }
+.dr-level > .dr-copy { position: absolute; inset: 0; height: 1080px; }
+/* a nested window sits on top of its copied slide (whose head/body are z-index 1) */
+.dr-nested { z-index: 2; }
+
+.droste-full {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.droste-full > .dr-zoom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
