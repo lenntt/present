@@ -56,6 +56,7 @@ ends: 10:30 Europe/Amsterdam    # session end, local time — drives the countdo
 
 ![A 3D game Ezra made](img/ezra.jpg)
 
+- vibe coding to learn to type, to play piano, stock trading
 
 # Anatomy of agents
 
@@ -164,21 +165,18 @@ Starting is better than not starting at all.
 ## Lets burn some tokens! {#workshop}
 
 - Download Vibe CLI https://docs.mistral.ai/vibe/code/cli
-- Sign in with a free Mistral account
-  - or student subscription https://admin.mistral.ai/subscription/upgrade/student
+  - Sign in with a free Mistral account, or student subscription https://admin.mistral.ai/subscription/upgrade/student
 - In a new directory (= your project): start `vibe`
   - ensure model+effort: 'Mistral Large 4 - high'
-- `/plan I want an app to interactively learn agentic software engineering in 30 minutes: tools, context (management), skills, guardrails`
-  - or `/grill-me` (Matt Pocock's skill, needs npm: https://www.skills.sh/mattpocock/skills/grill-me)
+- `/plan I want an app to interactively learn agentic software engineering in 30 minutes: ask me at least 5 questions to align`
   - tip: once coding - auto-approve mode with shift+tab
   - tip: something you don't like? ask vibe to fix it
+
+- Next, make a skill to stylize something to the Fontys huisstijl. Use your skill to make your app look purple.
 
 ::: notes
 Or the desktop app (warning: I can't support you).
 :::
-
-<!-- fx: animation could be something funny recursive, inception like -->
-
 
 ::: countdown
 :::
